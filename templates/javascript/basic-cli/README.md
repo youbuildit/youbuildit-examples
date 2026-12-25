@@ -52,8 +52,8 @@ npm start -- --verbose file.txt
 # Run tests
 npm test
 
-# Watch mode
-npm test:watch
+# Watch mode (needs a Git repository: run `git init` first)
+npm run test:watch
 ```
 
 ### Linting

@@ -1,108 +1,65 @@
-# You Build It - Code Examples & Templates
+# <img src="brand/logo.svg" width="44" height="44" alt="" align="top"> You Build It Examples
 
-Welcome to the You Build It examples repository! 🚀
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner.png">
+    <img src="brand/banner.webp" width="800" alt="A head start on your build. The JavaScript starter is copied, run and tested with three passing tests, then the Python starter runs.">
+  </picture>
+</p>
 
-This repository contains:
-- 📝 **Starter Templates**: Basic project structures to get you started
-- 💡 **Reference Implementations**: Example solutions and approaches
-- 🔧 **Helper Scripts**: Useful utilities for challenge development
-- 📚 **Learning Resources**: Additional materials and guides
+<p>
+  <img src="https://img.shields.io/badge/JavaScript-starter-A5D6B9?style=flat-square&labelColor=26754E&logo=javascript&logoColor=A5D6B9" alt="JavaScript starter">
+  <img src="https://img.shields.io/badge/Python-starter-A5D6B9?style=flat-square&labelColor=26754E&logo=python&logoColor=A5D6B9" alt="Python starter">
+  <img src="https://img.shields.io/badge/Jest-tests-A5D6B9?style=flat-square&labelColor=26754E&logo=jest&logoColor=A5D6B9" alt="Jest tests">
+  <img src="https://img.shields.io/badge/Flox-dev%20env-A5D6B9?style=flat-square&labelColor=26754E" alt="Flox dev env">
+  <img src="https://img.shields.io/badge/PolyForm%20Shield-license-A5D6B9?style=flat-square&labelColor=26754E" alt="PolyForm Shield license">
+</p>
+
+Starter command-line projects in JavaScript and Python for any [You Build It](https://youbuildit.vercel.app) challenge.
 
 ## 📁 Repository Structure
 
 ```
-examples/
-├── command-line/          # Command-line tool examples
-│   ├── cat/              # Build Your Own cat
-│   ├── cut/              # Build Your Own cut
-│   ├── grep/             # Build Your Own grep
-│   └── ...
-├── web-development/       # Web development examples
-│   ├── http-client/      # Build Your Own HTTP Client
-│   ├── json-parser/      # Build Your Own JSON Parser
-│   └── ...
-├── systems/              # Systems programming examples
-│   ├── docker/           # Build Your Own Docker
-│   ├── database/         # Build Your Own Database
-│   └── ...
-├── templates/            # Starter templates
-│   ├── javascript/       # JavaScript project templates
-│   ├── python/          # Python project templates
-│   ├── go/              # Go project templates
-│   └── ...
-└── scripts/             # Helper scripts and utilities
+youbuildit-examples/
+├── templates/
+│   ├── javascript/basic-cli/   # Node.js starter with Jest tests and ESLint
+│   └── python/basic-cli/       # Python starter, standard library only
+└── brand/                      # The logo and banner, with their sources
 ```
 
-## 🎯 What You'll Find Here
+## 🚀 Use a Starter
 
-### 🔧 Starter Templates
-Ready-to-use project templates with:
-- Basic project structure
-- Configuration files
-- Development dependencies
-- Testing setup
-- Documentation templates
+Run these from the repository root.
 
-### 💡 Reference Implementations
-Example solutions that demonstrate:
-- Different approaches to solving challenges
-- Best practices and patterns
-- Code organization
-- Error handling
-- Testing strategies
+### JavaScript
 
-### 📚 Learning Resources
-Additional materials including:
-- Architecture diagrams
-- Concept explanations
-- Performance considerations
-- Extension ideas
-
-## 🚀 How to Use
-
-### 1. Browse Examples
-Navigate through the directories to find examples for challenges you're working on.
-
-### 2. Use Templates
-Copy starter templates to quickly set up new projects:
+[The JavaScript starter](templates/javascript/basic-cli/README.md) parses arguments with [Commander.js](https://github.com/tj/commander.js/), has a `--verbose` flag, and comes with [Jest](https://jestjs.io/) tests and [ESLint](https://eslint.org/). You need Node.js and npm.
 
 ```bash
-# Copy a template
-cp -r templates/javascript/basic-cli ./my-challenge
-cd my-challenge
+cp -r templates/javascript/basic-cli my-tool
+cd my-tool
 npm install
+npm start -- --verbose notes.txt
+npm test
 ```
 
-### 3. Reference Implementations
-Study the reference implementations to understand different approaches and techniques.
+### Python
 
-## 📋 Available Examples
+[The Python starter](templates/python/basic-cli/src/main.py) parses arguments with `argparse`, has `--verbose` and `--version` flags, and reads each file you give it. You need Python 3.
 
-### Command Line Tools
-- **cat** - File concatenation and display
-- **cut** - Text field extraction
-- **grep** - Pattern matching and searching
-- **head/tail** - File content viewing
-- **find** - File system searching
-
-### Web Development
-- **HTTP Client** - Making HTTP requests
-- **JSON Parser** - Parsing JSON data
-- **Web Server** - Basic HTTP server
-
-### Systems Programming
-- **Database** - Simple database implementation
-- **Docker** - Container runtime basics
-
-*More examples are added regularly based on available challenges!*
+```bash
+cp -r templates/python/basic-cli my-tool
+cd my-tool
+python3 src/main.py -v src/main.py
+```
 
 ## 🤝 Contributing
 
 We welcome contributions! Here's how you can help:
 
-### Adding Examples
+### Adding a Starter
 1. Fork this repository
-2. Create a new directory for your example
+2. Create a new directory under `templates/`
 3. Include:
    - Clear README with instructions
    - Well-commented code
@@ -110,7 +67,7 @@ We welcome contributions! Here's how you can help:
    - Documentation
 4. Submit a pull request
 
-### Improving Existing Examples
+### Improving Existing Starters
 - Fix bugs
 - Add documentation
 - Improve code quality
@@ -140,13 +97,12 @@ The `local` profile installs, lints, tests and runs the JavaScript starter in `t
 
 ## 📝 License
 
-This project is licensed under the [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/) — see [LICENSE](LICENSE) for details.
+This project is licensed under the [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0) — see [LICENSE](LICENSE) for details.
 
 ## 📞 Support
 
-- 🌐 Visit [youbuildit.dev](https://youbuildit.dev)
-- 💬 Join discussions in [youbuildit-feedback](https://github.com/youbuildit/youbuildit-feedback)
-- 🐛 Report issues in the [feedback repository](https://github.com/youbuildit/youbuildit-feedback/issues)
+- 🌐 Visit [youbuildit.vercel.app](https://youbuildit.vercel.app)
+- 💬 Share feedback and report issues in the [feedback repository](https://github.com/youbuildit/youbuildit-feedback/issues)
 
 ---
 

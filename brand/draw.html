@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Geist;src:url(fonts/GeistVF.woff);font-weight:100 900}
+@font-face{font-family:GeistMono;src:url(fonts/GeistMonoVF.woff);font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+body{font-family:Geist,sans-serif;-webkit-font-smoothing:antialiased}
+#bn{position:relative;width:800px;height:440px;overflow:hidden;border-radius:14px;background:#f7f7f2;border:1px solid #dfe1d7;color:#292b25}
+h2{position:absolute;left:26px;top:28px;font-size:25px;line-height:1.13;letter-spacing:-.045em;font-weight:550;white-space:nowrap}
+h2 em{font-family:Georgia,serif;font-weight:400;color:#26754e;letter-spacing:-.02em}
+ul{position:absolute;left:14px;top:112px;width:184px;list-style:none;padding:0;display:grid;gap:18px}
+li{white-space:nowrap;height:44px;display:flex;align-items:center;gap:11px;padding:0 13px;border-radius:12px;font-size:17px;font-weight:500;letter-spacing:-.015em;color:#4d5248}
+li svg{width:19px;height:19px;stroke:#7b8174;flex:none}
+li.on{background:#e0eee5;color:#1c573a;font-weight:600}li.on svg{stroke:#26754e}
+.win{position:absolute;left:212px;top:24px;width:564px;background:#fff;border:1px solid #d9ded3;border-radius:11px;overflow:hidden;box-shadow:0 14px 40px #29382a1c}
+.bar{height:26px;display:flex;align-items:center;gap:5px;padding:0 12px;background:#28332c;border-bottom:1px solid #3b4a40}
+.bar i{width:7px;height:7px;border-radius:50%;background:#5b6b60}.bar span{font:500 10.5px GeistMono;color:#b9c7bd;margin-left:9px;white-space:nowrap}
+.view{position:relative;height:334px;overflow:hidden;background:#28332c;color:#eef3ea;font:450 15.5px/25px GeistMono;padding:20px 22px;white-space:pre}
+.view b{color:#a5d6b9;font-weight:600}
+.cur{display:inline-block;width:9px;height:18px;background:#a5d6b9;vertical-align:-3px}
+.cap{position:absolute;left:212px;width:564px;top:399px;text-align:center;font-size:17px;letter-spacing:-.012em;font-weight:500}
+</style>
+<div id="bn"><h2></h2><ul></ul><div class="win"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="view"></div></div><p class="cap"></p></div>
+<script src="banner.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+let TL=[];
+// a scene is a list of steps: ['$','command'] types itself, ['=','output'] appears
+function plan(s){const fr=[];let done='';
+ for(const [k,x] of s.term){if(k==='='){done+=esc(x)+'\n';fr.push([done,2]);continue}
+  const n=Math.max(3,Math.ceil(x.length/9));for(let i=1;i<=n;i++)fr.push([done+`<b>${k}</b> `+esc(x.slice(0,Math.ceil(x.length*i/n)))+'<i class="cur"></i>',1]);done+=`<b>${k}</b> `+esc(x)+'\n'}
+ fr.push([done,16]);return fr}
+window.load=async()=>{$('h2').innerHTML=BANNER.head;$('ul').innerHTML=BANNER.scenes.map(s=>`<li>${svg(s.icon)}${s.name}</li>`).join('');
+ TL=[];BANNER.scenes.forEach((s,i)=>plan(s).forEach(([h,n])=>TL.push([i,h,n])));await document.fonts.load('500 17px Geist');await document.fonts.load('600 17px Geist');await document.fonts.load('450 15px GeistMono');return TL.map(x=>[x[0],x[2]])};
+window.draw=k=>{const [i,h]=TL[k],s=BANNER.scenes[i];document.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i));$('.bar span').textContent=s.bar;$('.view').innerHTML=h;$('.cap').textContent=s.cap;
+ const v=$('.view');return [v.scrollWidth-v.clientWidth,v.scrollHeight-v.clientHeight]};
+</script>
