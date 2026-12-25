@@ -5,7 +5,9 @@
 - `banner.png` is the still shown to people who turn off motion.
 - `banner.js` holds the banner's words and terminal scenes, and `draw.html` lays them out.
 
-The fonts in `fonts/` are Geist, under the [SIL Open Font License](fonts/OFL.txt). The heading's italic word uses Georgia from your computer.
+The fonts in `fonts/` are Geist, under the [SIL Open Font License](fonts/OFL.txt). The heading's italic words are set in Georgia, which is not in this folder: install it before rebuilding, or the banner falls back to another serif. macOS and Windows include it.
+
+The copy, play, circle-check and file-code-2 icons in `banner.js` are from [Lucide](https://lucide.dev), under the ISC license in [LUCIDE-LICENSE.txt](LUCIDE-LICENSE.txt).
 
 ## Draw the banner again
 
