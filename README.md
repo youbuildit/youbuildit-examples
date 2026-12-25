@@ -122,6 +122,17 @@ We welcome contributions! Here's how you can help:
 - **Testing**: Add tests when appropriate
 - **Consistency**: Follow existing patterns and conventions
 
+### Running the Checks
+This repository has no hosted CI. Its checks run on your computer with Bellows, a local check runner. Flox provides the tools each check needs (Node.js 22 and Python 3) from `.flox/`, so install Flox first.
+
+Fetch `origin/main`, then run this from the repository root before you merge a change:
+
+```bash
+bellows verify --repository youbuildit/youbuildit-examples --base origin/main --head HEAD --mode head --profile local
+```
+
+The `local` profile installs, lints, tests and runs the JavaScript starter in `templates/javascript/basic-cli`, and runs the Python starter in `templates/python/basic-cli`.
+
 ## 🔗 Related Repositories
 
 - 🌐 [You Build It Website](https://github.com/youbuildit/youbuildit.dev) - Main platform

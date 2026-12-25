@@ -1,0 +1,22 @@
+# Bellows is this repository's merge check. There are no hosted workflows.
+# Before a merge: bellows verify --repository youbuildit/youbuildit-examples --base origin/main --head HEAD --mode head --profile local
+version: 1
+secrets:
+  mode: none
+profiles:
+  local:
+    executor: flox
+    checks:
+      javascript-install:
+        argv: [npm, --prefix, templates/javascript/basic-cli, install, --no-audit, --no-fund, --no-package-lock]
+      javascript-lint:
+        argv: [npm, --prefix, templates/javascript/basic-cli, run, lint]
+        needs: [javascript-install]
+      javascript-test:
+        argv: [npm, --prefix, templates/javascript/basic-cli, test]
+        needs: [javascript-install]
+      javascript-run:
+        argv: [npm, --prefix, templates/javascript/basic-cli, start, --, README.md]
+        needs: [javascript-install]
+      python-run:
+        argv: [python3, templates/python/basic-cli/src/main.py, -v, README.md]
