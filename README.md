@@ -48,8 +48,8 @@ npm test
 [The Python starter](templates/python/basic-cli/src/main.py) parses arguments with `argparse`, has `--verbose` and `--version` flags, and reads each file you give it. You need Python 3.
 
 ```bash
-cp -r templates/python/basic-cli my-tool
-cd my-tool
+cp -r templates/python/basic-cli my-python-tool
+cd my-python-tool
 python3 src/main.py -v src/main.py
 ```
 
